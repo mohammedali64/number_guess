@@ -19,10 +19,14 @@ then
 else
   # Get games played
   GAMES_PLAYED=$($PSQL "SELECT COUNT(*) FROM games WHERE user_id=$USER_ID")
+  
   # Get best game
   BEST_GAME=$($PSQL "SELECT MIN(guesses) FROM games WHERE user_id=$USER_ID")
   
-  echo "Welcome back, $USERNAME! You have played $GAMES_PLAYED games, and your best game took $BEST_GAME guesses."
+  # Get username from db (Requirement: "with <username> being a users name from the database")
+  USERNAME_DB=$($PSQL "SELECT username FROM users WHERE user_id=$USER_ID")
+
+  echo "Welcome back, $USERNAME_DB! You have played $GAMES_PLAYED games, and your best game took $BEST_GAME guesses."
 fi
 
 # Generate secret number
